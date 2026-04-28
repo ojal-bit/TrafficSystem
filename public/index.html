@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Traffic Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>🚦 Traffic Management System</h2>
+
+    <input type="text" id="vehicleNumber" placeholder="Enter Vehicle Number">
+    <input type="number" id="speed" placeholder="Enter Speed">
+
+    <button onclick="checkVehicle()">Check</button>
+
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    async function checkVehicle() {
+      const vehicleNumber = document.getElementById("vehicleNumber").value;
+      const speed = document.getElementById("speed").value;
+
+      const res = await fetch("/check", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ vehicleNumber, speed })
+      });
+
+      const data = await res.json();
+
+      document.getElementById("result").innerText =
+        `Vehicle: ${data.vehicleNumber}
+Speed: ${data.speed}
+Overspeed: ${data.overspeed}
+Fine: ₹${data.fine}`;
+    }
+  </script>
+
+</body>
+</html>
